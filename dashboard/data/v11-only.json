@@ -1,0 +1,628 @@
+{
+  "schema": "v11-cdk-1",
+  "experiment": "v11-cdk-parallel",
+  "generatedAt": "2026-05-19T19:00:20Z",
+  "config": {
+    "name": "v11-final",
+    "yamlPath": "configs/v11-final.yaml",
+    "yaml": "# V11-FINAL \u2014 Production-grade reference, fully IaC (CDK) + 5-cluster parallel.\n#\n# This is identical to v10-final at the workload/JDBC/JVM level \u2014 what changed\n# is the surrounding infrastructure path:\n#\n#   v10-final.yaml: bash orchestrator + manual aws-cli teardown\n#   v11-final.yaml: CDK (Python) orchestrator + parallel 5-cluster execution\n#\n# The numbers should match v10 within statistical noise. If they don't, that\n# itself is a finding worth reporting.\n#\n# Required JVM flags when running this config (same as v10):\n#   -Dnetworkaddress.cache.ttl=5\n#   -Dnetworkaddress.cache.negative.ttl=2\n#   --add-opens java.base/java.lang=ALL-UNNAMED\n#   --add-opens java.base/java.lang.reflect=ALL-UNNAMED\n#   -Xmx2g  (lower than v10 -Xmx4g because EC2 c6i.2xlarge runs 5 java processes)\n#\nname: v11-final\ndescription: Production-grade CDK-native reference. v10 tuning + 5-cluster parallel via CDK + Python orchestrator.\n\ndatabase:\n  port: 4488\n  database: demo\n  tableTemplate: \"table_${CONFIG}_${SUFFIX}\"\n  user: admin\n\njdbc:\n  # Same plugin chain as v4 / v10 (validated by v9 H6-out-of-scope assessment)\n  wrapperPlugins:\n    - failover2\n    - efm2\n    - bg\n  bgHighMs: 50\n  # Default bgConnectTimeoutMs (30000) and bgIncreasedMs (1000) \u2014 v9 H3 proved\n  # that lowering these REGRESSES Failover. Keep defaults.\n  connectTimeout: 1000\n  socketTimeout: 3000\n  failureDetectionTime: 6000\n  failureDetectionInterval: 1000\n  failureDetectionCount: 3\n  wrapperLoggerLevel: INFO\n\nhikari:\n  # Production-grade pool sizing\n  maximumPoolSize: 50\n  minimumIdle: 50\n  initializationFailTimeout: -1\n  connectionTimeoutMs: 5000\n  idleTimeoutMs: 30000\n  maxLifetimeMs: 60000\n  keepaliveTimeMs: 60000\n  validationTimeoutMs: 5000\n  connectionInitSql: \"select 1 from dual\"\n  connectionTestQuery: \"SELECT 1\"\n  exceptionOverrideClassName: software.amazon.jdbc.util.HikariCPSQLException\n\nworkload:\n  # Production load: ~1280 ops/s\n  threads: 64\n  intervalMs: 50\n  weights:\n    read: 9\n    insert: 2\n    update: 1\n  retry:\n    enabled: true\n    delayMs: 25\n  # 10Hz STATS reporter \u2014 gives \u00b1100ms precision (vs \u00b1500ms for 1Hz)\n  statsReporterHz: 10\n",
+    "highlights": [
+      {
+        "name": "Infrastructure",
+        "value": "AWS CDK (Python)",
+        "rationale": "v11 difference: full IaC, no bash"
+      },
+      {
+        "name": "Parallelism",
+        "value": "5 clusters, 5 threads",
+        "rationale": "BG provisioning runs in parallel \u2014 half the wall time"
+      },
+      {
+        "name": "JVM DNS TTL",
+        "value": "5 s",
+        "rationale": "v9 H1 winner \u2014 drops Reboot 5s \u2192 0s"
+      },
+      {
+        "name": "connectTimeout",
+        "value": "1000 ms",
+        "rationale": "v4-current; v9 H3 (lower) regresses Failover"
+      },
+      {
+        "name": "socketTimeout",
+        "value": "3000 ms",
+        "rationale": "v4-current; balanced query timeout"
+      },
+      {
+        "name": "failureDetectionTime",
+        "value": "6000 ms",
+        "rationale": "v4-current; tighter than wrapper default (30s)"
+      },
+      {
+        "name": "HikariCP pool",
+        "value": "50 / 50",
+        "rationale": "production-grade"
+      },
+      {
+        "name": "Workload",
+        "value": "1280 ops/s \u00d7 5 cluster",
+        "rationale": "5\u00d7 parallel = 6400 ops/s aggregate"
+      },
+      {
+        "name": "STATS reporter",
+        "value": "10 Hz",
+        "rationale": "\u00b1100ms precision"
+      },
+      {
+        "name": "wrapper",
+        "value": "4.0.1",
+        "rationale": "latest stable"
+      }
+    ]
+  },
+  "scenarios": {
+    "blue-green": {
+      "scenario": "blue-green",
+      "rounds": [
+        {
+          "cluster": "test-v11-1",
+          "round": 1,
+          "writeMaxMs": 4100,
+          "readMaxMs": 4100,
+          "runId": "test-v11-1_v11-final_v11bg_r1",
+          "directory": "e2e-results/v11-blue-green-test-v11-1-r1_20260519_010322/test-v11-1_v11-final",
+          "statsCount": 3366,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-2",
+          "round": 1,
+          "writeMaxMs": 4200,
+          "readMaxMs": 4100,
+          "runId": "test-v11-2_v11-final_v11bg_r1",
+          "directory": "e2e-results/v11-blue-green-test-v11-2-r1_20260519_010322/test-v11-2_v11-final",
+          "statsCount": 3373,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-3",
+          "round": 1,
+          "writeMaxMs": 4900,
+          "readMaxMs": 4900,
+          "runId": "test-v11-3_v11-final_v11bg_r1",
+          "directory": "e2e-results/v11-blue-green-test-v11-3-r1_20260519_010219/test-v11-3_v11-final",
+          "statsCount": 3366,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-4",
+          "round": 1,
+          "writeMaxMs": 4200,
+          "readMaxMs": 4200,
+          "runId": "test-v11-4_v11-final_v11bg_r1",
+          "directory": "e2e-results/v11-blue-green-test-v11-4-r1_20260519_010322/test-v11-4_v11-final",
+          "statsCount": 3366,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-5",
+          "round": 1,
+          "writeMaxMs": 4945,
+          "readMaxMs": 4945,
+          "runId": "test-v11-5_v11-final_v11bg_r1",
+          "directory": "e2e-results/v11-blue-green-test-v11-5-r1_20260519_010219/test-v11-5_v11-final",
+          "statsCount": 3367,
+          "detectedPeriodMs": 100
+        }
+      ],
+      "samples": [
+        4945,
+        4200,
+        4900,
+        4200,
+        4100
+      ],
+      "readSamples": [
+        4945,
+        4200,
+        4900,
+        4100,
+        4100
+      ],
+      "writeStats": {
+        "n": 5,
+        "min": 4100,
+        "max": 4945,
+        "mean": 4469,
+        "median": 4200,
+        "p95": 4936,
+        "stdev": 372,
+        "q1": 4200,
+        "q3": 4900
+      },
+      "readStats": {
+        "n": 5,
+        "min": 4100,
+        "max": 4945,
+        "mean": 4449,
+        "median": 4200,
+        "p95": 4936,
+        "stdev": 388,
+        "q1": 4100,
+        "q3": 4900
+      },
+      "byCluster": {
+        "test-v11-5": {
+          "n": 1,
+          "min": 4945,
+          "max": 4945,
+          "mean": 4945,
+          "median": 4945,
+          "p95": 4945,
+          "stdev": 0,
+          "q1": 4945,
+          "q3": 4945
+        },
+        "test-v11-4": {
+          "n": 1,
+          "min": 4200,
+          "max": 4200,
+          "mean": 4200,
+          "median": 4200,
+          "p95": 4200,
+          "stdev": 0,
+          "q1": 4200,
+          "q3": 4200
+        },
+        "test-v11-3": {
+          "n": 1,
+          "min": 4900,
+          "max": 4900,
+          "mean": 4900,
+          "median": 4900,
+          "p95": 4900,
+          "stdev": 0,
+          "q1": 4900,
+          "q3": 4900
+        },
+        "test-v11-2": {
+          "n": 1,
+          "min": 4200,
+          "max": 4200,
+          "mean": 4200,
+          "median": 4200,
+          "p95": 4200,
+          "stdev": 0,
+          "q1": 4200,
+          "q3": 4200
+        },
+        "test-v11-1": {
+          "n": 1,
+          "min": 4100,
+          "max": 4100,
+          "mean": 4100,
+          "median": 4100,
+          "p95": 4100,
+          "stdev": 0,
+          "q1": 4100,
+          "q3": 4100
+        }
+      }
+    },
+    "failover": {
+      "scenario": "failover",
+      "rounds": [
+        {
+          "cluster": "test-v11-1",
+          "round": 1,
+          "writeMaxMs": 9300,
+          "readMaxMs": 9300,
+          "runId": "test-v11-1_v11-final_v11fo_r1",
+          "directory": "e2e-results/v11-failover-test-v11-1-r1_20260519_014749/test-v11-1_v11-final",
+          "statsCount": 1876,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-1",
+          "round": 2,
+          "writeMaxMs": 8900,
+          "readMaxMs": 8900,
+          "runId": "test-v11-1_v11-final_v11fo_r2",
+          "directory": "e2e-results/v11-failover-test-v11-1-r2_20260519_015116/test-v11-1_v11-final",
+          "statsCount": 1868,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-2",
+          "round": 1,
+          "writeMaxMs": 9600,
+          "readMaxMs": 9600,
+          "runId": "test-v11-2_v11-final_v11fo_r1",
+          "directory": "e2e-results/v11-failover-test-v11-2-r1_20260519_014801/test-v11-2_v11-final",
+          "statsCount": 1859,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-2",
+          "round": 2,
+          "writeMaxMs": 11200,
+          "readMaxMs": 11200,
+          "runId": "test-v11-2_v11-final_v11fo_r2",
+          "directory": "e2e-results/v11-failover-test-v11-2-r2_20260519_015122/test-v11-2_v11-final",
+          "statsCount": 1856,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-3",
+          "round": 1,
+          "writeMaxMs": 6100,
+          "readMaxMs": 6100,
+          "runId": "test-v11-3_v11-final_v11fo_r1",
+          "directory": "e2e-results/v11-failover-test-v11-3-r1_20260519_014804/test-v11-3_v11-final",
+          "statsCount": 1852,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-3",
+          "round": 2,
+          "writeMaxMs": 11300,
+          "readMaxMs": 11200,
+          "runId": "test-v11-3_v11-final_v11fo_r2",
+          "directory": "e2e-results/v11-failover-test-v11-3-r2_20260519_015138/test-v11-3_v11-final",
+          "statsCount": 1852,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-4",
+          "round": 1,
+          "writeMaxMs": 13601,
+          "readMaxMs": 13601,
+          "runId": "test-v11-4_v11-final_v11fo_r1",
+          "directory": "e2e-results/v11-failover-test-v11-4-r1_20260519_014751/test-v11-4_v11-final",
+          "statsCount": 1854,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-4",
+          "round": 2,
+          "writeMaxMs": 8300,
+          "readMaxMs": 8300,
+          "runId": "test-v11-4_v11-final_v11fo_r2",
+          "directory": "e2e-results/v11-failover-test-v11-4-r2_20260519_015141/test-v11-4_v11-final",
+          "statsCount": 1853,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-5",
+          "round": 1,
+          "writeMaxMs": 7200,
+          "readMaxMs": 7100,
+          "runId": "test-v11-5_v11-final_v11fo_r1",
+          "directory": "e2e-results/v11-failover-test-v11-5-r1_20260519_014754/test-v11-5_v11-final",
+          "statsCount": 1854,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-5",
+          "round": 2,
+          "writeMaxMs": 10800,
+          "readMaxMs": 10700,
+          "runId": "test-v11-5_v11-final_v11fo_r2",
+          "directory": "e2e-results/v11-failover-test-v11-5-r2_20260519_015117/test-v11-5_v11-final",
+          "statsCount": 1856,
+          "detectedPeriodMs": 100
+        }
+      ],
+      "samples": [
+        10800,
+        7200,
+        8300,
+        13601,
+        11300,
+        6100,
+        11200,
+        9600,
+        8900,
+        9300
+      ],
+      "readSamples": [
+        10700,
+        7100,
+        8300,
+        13601,
+        11200,
+        6100,
+        11200,
+        9600,
+        8900,
+        9300
+      ],
+      "writeStats": {
+        "n": 10,
+        "min": 6100,
+        "max": 13601,
+        "mean": 9630,
+        "median": 9450,
+        "p95": 12565,
+        "stdev": 2077,
+        "q1": 8450,
+        "q3": 11100
+      },
+      "readStats": {
+        "n": 10,
+        "min": 6100,
+        "max": 13601,
+        "mean": 9600,
+        "median": 9450,
+        "p95": 12520,
+        "stdev": 2076,
+        "q1": 8450,
+        "q3": 11075
+      },
+      "byCluster": {
+        "test-v11-5": {
+          "n": 2,
+          "min": 7200,
+          "max": 10800,
+          "mean": 9000,
+          "median": 9000,
+          "p95": 10620,
+          "stdev": 1800,
+          "q1": 8100,
+          "q3": 9900
+        },
+        "test-v11-4": {
+          "n": 2,
+          "min": 8300,
+          "max": 13601,
+          "mean": 10950,
+          "median": 10950,
+          "p95": 13335,
+          "stdev": 2650,
+          "q1": 9625,
+          "q3": 12275
+        },
+        "test-v11-3": {
+          "n": 2,
+          "min": 6100,
+          "max": 11300,
+          "mean": 8700,
+          "median": 8700,
+          "p95": 11040,
+          "stdev": 2600,
+          "q1": 7400,
+          "q3": 10000
+        },
+        "test-v11-2": {
+          "n": 2,
+          "min": 9600,
+          "max": 11200,
+          "mean": 10400,
+          "median": 10400,
+          "p95": 11120,
+          "stdev": 800,
+          "q1": 10000,
+          "q3": 10800
+        },
+        "test-v11-1": {
+          "n": 2,
+          "min": 8900,
+          "max": 9300,
+          "mean": 9100,
+          "median": 9100,
+          "p95": 9280,
+          "stdev": 200,
+          "q1": 9000,
+          "q3": 9200
+        }
+      }
+    },
+    "reboot": {
+      "scenario": "reboot",
+      "rounds": [
+        {
+          "cluster": "test-v11-1",
+          "round": 1,
+          "writeMaxMs": 7302,
+          "readMaxMs": 7302,
+          "runId": "test-v11-1_v11-final_v11rb_r1",
+          "directory": "e2e-results/v11-reboot-test-v11-1-r1_20260519_015408/test-v11-1_v11-final",
+          "statsCount": 1566,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-1",
+          "round": 2,
+          "writeMaxMs": 6900,
+          "readMaxMs": 6900,
+          "runId": "test-v11-1_v11-final_v11rb_r2",
+          "directory": "e2e-results/v11-reboot-test-v11-1-r2_20260519_015700/test-v11-1_v11-final",
+          "statsCount": 1563,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-2",
+          "round": 1,
+          "writeMaxMs": 6800,
+          "readMaxMs": 6800,
+          "runId": "test-v11-2_v11-final_v11rb_r1",
+          "directory": "e2e-results/v11-reboot-test-v11-2-r1_20260519_015413/test-v11-2_v11-final",
+          "statsCount": 1553,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-2",
+          "round": 2,
+          "writeMaxMs": 7200,
+          "readMaxMs": 7200,
+          "runId": "test-v11-2_v11-final_v11rb_r2",
+          "directory": "e2e-results/v11-reboot-test-v11-2-r2_20260519_015708/test-v11-2_v11-final",
+          "statsCount": 1553,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-3",
+          "round": 1,
+          "writeMaxMs": 6100,
+          "readMaxMs": 6100,
+          "runId": "test-v11-3_v11-final_v11rb_r1",
+          "directory": "e2e-results/v11-reboot-test-v11-3-r1_20260519_015430/test-v11-3_v11-final",
+          "statsCount": 1554,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-3",
+          "round": 2,
+          "writeMaxMs": 6702,
+          "readMaxMs": 6702,
+          "runId": "test-v11-3_v11-final_v11rb_r2",
+          "directory": "e2e-results/v11-reboot-test-v11-3-r2_20260519_015721/test-v11-3_v11-final",
+          "statsCount": 1559,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-4",
+          "round": 1,
+          "writeMaxMs": 7200,
+          "readMaxMs": 7100,
+          "runId": "test-v11-4_v11-final_v11rb_r1",
+          "directory": "e2e-results/v11-reboot-test-v11-4-r1_20260519_015434/test-v11-4_v11-final",
+          "statsCount": 1568,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-4",
+          "round": 2,
+          "writeMaxMs": 7100,
+          "readMaxMs": 7100,
+          "runId": "test-v11-4_v11-final_v11rb_r2",
+          "directory": "e2e-results/v11-reboot-test-v11-4-r2_20260519_015725/test-v11-4_v11-final",
+          "statsCount": 1555,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-5",
+          "round": 1,
+          "writeMaxMs": 7101,
+          "readMaxMs": 7101,
+          "runId": "test-v11-5_v11-final_v11rb_r1",
+          "directory": "e2e-results/v11-reboot-test-v11-5-r1_20260519_015408/test-v11-5_v11-final",
+          "statsCount": 1563,
+          "detectedPeriodMs": 100
+        },
+        {
+          "cluster": "test-v11-5",
+          "round": 2,
+          "writeMaxMs": 7400,
+          "readMaxMs": 7400,
+          "runId": "test-v11-5_v11-final_v11rb_r2",
+          "directory": "e2e-results/v11-reboot-test-v11-5-r2_20260519_015659/test-v11-5_v11-final",
+          "statsCount": 1564,
+          "detectedPeriodMs": 100
+        }
+      ],
+      "samples": [
+        7400,
+        7101,
+        7100,
+        7200,
+        6702,
+        6100,
+        7200,
+        6800,
+        6900,
+        7302
+      ],
+      "readSamples": [
+        7400,
+        7101,
+        7100,
+        7100,
+        6702,
+        6100,
+        7200,
+        6800,
+        6900,
+        7302
+      ],
+      "writeStats": {
+        "n": 10,
+        "min": 6100,
+        "max": 7400,
+        "mean": 6980,
+        "median": 7100,
+        "p95": 7355,
+        "stdev": 360,
+        "q1": 6825,
+        "q3": 7200
+      },
+      "readStats": {
+        "n": 10,
+        "min": 6100,
+        "max": 7400,
+        "mean": 6970,
+        "median": 7100,
+        "p95": 7355,
+        "stdev": 355,
+        "q1": 6825,
+        "q3": 7175
+      },
+      "byCluster": {
+        "test-v11-5": {
+          "n": 2,
+          "min": 7101,
+          "max": 7400,
+          "mean": 7250,
+          "median": 7250,
+          "p95": 7385,
+          "stdev": 149,
+          "q1": 7175,
+          "q3": 7325
+        },
+        "test-v11-4": {
+          "n": 2,
+          "min": 7100,
+          "max": 7200,
+          "mean": 7150,
+          "median": 7150,
+          "p95": 7195,
+          "stdev": 50,
+          "q1": 7125,
+          "q3": 7175
+        },
+        "test-v11-3": {
+          "n": 2,
+          "min": 6100,
+          "max": 6702,
+          "mean": 6401,
+          "median": 6401,
+          "p95": 6671,
+          "stdev": 301,
+          "q1": 6250,
+          "q3": 6551
+        },
+        "test-v11-2": {
+          "n": 2,
+          "min": 6800,
+          "max": 7200,
+          "mean": 7000,
+          "median": 7000,
+          "p95": 7180,
+          "stdev": 200,
+          "q1": 6900,
+          "q3": 7100
+        },
+        "test-v11-1": {
+          "n": 2,
+          "min": 6900,
+          "max": 7302,
+          "mean": 7101,
+          "median": 7101,
+          "p95": 7281,
+          "stdev": 201,
+          "q1": 7000,
+          "q3": 7201
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+# Aurora BG Toolkit v18 (matrix gap-fill) — Matrix Sweep Specification
+#
+# Purpose: fill 2 missing L-shaped-matrix cells identified in
+# docs/RESULTS-CONSOLIDATED.md — the production-recommended instance class
+# r7g.2xlarge was only ever tested at 1280 TPS. This run sweeps it at the
+# higher 2560 / 4000 TPS tiers to answer: does the production instance hold
+# its low downtime under production-target load?
+#
+# Reader is r7g.large (same pairing as the v17 M2 run @1280) so reboot
+# numbers are directly comparable across the TPS axis for this writer.
+#
+# After completion, scripts/v17-extract-matrix.py aggregates and
+# docs/RESULTS-CONSOLIDATED.md is refreshed with the 2 new cells.
+
+# ── Global defaults ──
+defaults:
+  rounds: 1                       # 5 cluster × 1 round = 5 measurements/scenario
+  config: v17-tps2560
+  writer_instance: r7g.2xlarge
+  reader_instance: r7g.large
+  client_instance: c6i.4xlarge
+  jvm_heap: "-Xmx3g"
+  buffer_warmup_s: 120
+  reboot_stabilize_s: 120
+
+# ── Runs (executed in order) ──
+runs:
+
+  # ── Layer 1: smoke test (fast pipeline check before burning $) ──
+  - id: smoke
+    label: v18-smoke
+    purpose: pipeline validation
+    config: v17-tps1280
+    writer_instance: r7g.2xlarge
+    reader_instance: r7g.large
+    client_instance: c6i.2xlarge
+    rounds: 1
+    smoke: true
+    notes: |
+      Verifies CDK deploy/destroy, EC2 SSH, java client, 100Hz STATS log,
+      analyze-stats-gap, S3 sync, SNS publish with the r7g.2xlarge chassis.
+      ~30min, ~$1.
+
+  # ── Gap-fill cell N1: r7g.2xlarge @ 2560 TPS ──
+  - id: N1
+    label: v18-N1-r7g2xl-tps2560
+    purpose: gap-fill — production instance (2X) at medium load
+    writer_instance: r7g.2xlarge
+    reader_instance: r7g.large
+    client_instance: c6i.4xlarge
+    config: v17-tps2560
+    rounds: 1
+    jvm_heap: "-Xmx3g"
+    buffer_warmup_s: 120
+    reboot_stabilize_s: 120
+    notes: |
+      r7g.2xlarge was only tested at 1280 TPS in v17 (M2). This fills the
+      2560 TPS cell so the production-recommended instance has a real
+      high-load data point. ~1.5h, ~$11.
+
+  # ── Gap-fill cell N2: r7g.2xlarge @ 4000 TPS ──
+  - id: N2
+    label: v18-N2-r7g2xl-tps4000
+    purpose: gap-fill — production instance (2X) at production-target load
+    writer_instance: r7g.2xlarge
+    reader_instance: r7g.large
+    client_instance: c6i.4xlarge
+    config: v17-tps4000
+    rounds: 1
+    jvm_heap: "-Xmx4g"
+    buffer_warmup_s: 120
+    reboot_stabilize_s: 120
+    notes: |
+      Production-target 4000 ops/s on r7g.2xlarge. Answers whether the
+      recommended instance degrades under production-target load, or holds the
+      10-30ms reboot / ~3.5s BG floor seen at lower TPS. ~1.5h, ~$11.
+
+# ── Failure handling policy ──
+policy:
+  skip_on_deploy_failure: true
+  measurement_failure_threshold_pct: 50
+  daily_budget_usd: 100           # tighter cap; only 2 graded runs expected
+  inter_run_pause_s: 180
+  require_clean_destroy: true

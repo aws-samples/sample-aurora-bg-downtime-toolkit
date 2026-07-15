@@ -1,0 +1,82 @@
+# Java / Maven
+target/
+*.class
+*.jar
+!aws-advanced-jdbc-wrapper-*.jar
+.mvn/
+mvnw
+mvnw.cmd
+dependency-reduced-pom.xml
+buildNumber.properties
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+*.pid
+# But DO commit reference logs used as test fixtures
+!samples/reference-logs/*.log
+
+# Test output
+test-output/
+.coverage
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# Local configuration
+.env
+.env.local
+*.local.yaml
+
+# AWS (never commit credentials)
+.aws/
+credentials
+*.pem
+*.key
+
+# Generated reports / data
+dashboard/data/runs.json
+docs/REPORTS/*-generated.md
+e2e-results/
+
+# Playwright debug screenshots
+.playwright-mcp/
+*-validation.png
+
+# OS / editor
+*~
+*.swp
+*.swo
+infra/state/
+
+# CDK build artifacts
+infra/cdk/cdk.out/
+infra/cdk/.venv/
+infra/cdk/cdk.context.json
+
+# Internal PPT/presentation files (per user request, not pushed to GitHub)
+ppt/
+*.pptx
+*.ppt
+
+# OMC (oh-my-claudecode) local tooling state — never commit
+.omc/
+
+# Claude Code local state — never commit
+.claude/
