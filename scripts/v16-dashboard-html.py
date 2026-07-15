@@ -252,7 +252,7 @@ footer {{ margin-top:2rem; color:var(--dim); font-size:0.8rem; text-align:center
 
 <footer>
   Aurora BG Toolkit v16 · last refresh {now_str} · auto-refresh every 30s ·
-  <a href="https://github.com/neosun100/aurora-bg-toolkit" style="color:var(--accent)">github.com/neosun100/aurora-bg-toolkit</a>
+  <a href="https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit" style="color:var(--accent)">github.com/aws-samples/sample-aurora-bg-downtime-toolkit</a>
 </footer>
 </div>
 </body>

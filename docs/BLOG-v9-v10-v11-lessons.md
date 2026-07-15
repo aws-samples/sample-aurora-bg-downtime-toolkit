@@ -10,7 +10,7 @@
 > what each version got right, what it got wrong, and the lessons that
 > generalise beyond Aurora.
 >
-> All code, data, and reports are open source: [github.com/neosun100/aurora-bg-toolkit](https://github.com/neosun100/aurora-bg-toolkit)
+> All code, data, and reports are open source: [github.com/aws-samples/sample-aurora-bg-downtime-toolkit](https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit)
 
 <p align="center">
   <img src="https://img.aws.xin/uPic/optimization-journey.png" alt="v9 → v12 optimization journey: 162 measurements across 4 versions, v11 emerged as production-optimal" width="100%"/>
@@ -334,7 +334,7 @@ This is a serious gap. A test rig that doesn't reliably tear itself down is
 a test rig that bleeds money and pollutes the AWS account for the next run.
 v12 will fix this by making the orchestrator's `CDK_DESTROY` phase explicitly
 clean these artefacts before invoking `cdk destroy`. (Code is in
-[`infra/orchestrate-v11.py:cdk_destroy`](https://github.com/neosun100/aurora-bg-toolkit/blob/main/infra/orchestrate-v11.py).)
+[`infra/orchestrate-v11.py:cdk_destroy`](https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit/blob/main/infra/orchestrate-v11.py).)
 
 ### Lesson 11: when your orchestrator silently swallows errors, your debugging time goes 10×
 
@@ -409,13 +409,13 @@ do an experiment. Build the experiment as a tool.**
 
 ## References & links
 
-- 📦 **Project**: [github.com/neosun100/aurora-bg-toolkit](https://github.com/neosun100/aurora-bg-toolkit)
-- 📊 **v9 report**: [`docs/REPORTS/2026-05-15-v9-tuned.md`](https://github.com/neosun100/aurora-bg-toolkit/blob/main/docs/REPORTS/)
-- 📊 **v10 report**: [`docs/REPORTS/2026-05-17-v10-production.md`](https://github.com/neosun100/aurora-bg-toolkit/blob/main/docs/REPORTS/2026-05-17-v10-production.md)
-- 📊 **v11 report**: [`docs/REPORTS/2026-05-17-v11-cdk-parallel.md`](https://github.com/neosun100/aurora-bg-toolkit/blob/main/docs/REPORTS/2026-05-17-v11-cdk-parallel.md)
-- 🛠 **Methodology**: [`docs/METHODOLOGY.md`](https://github.com/neosun100/aurora-bg-toolkit/blob/main/docs/METHODOLOGY.md)
-- 🐛 **Root cause of customer's 30-60 s downtime**: [`docs/ROOT-CAUSE-ANALYSIS.md`](https://github.com/neosun100/aurora-bg-toolkit/blob/main/docs/ROOT-CAUSE-ANALYSIS.md)
-- 📜 **CHANGELOG with full audit trail**: [`CHANGELOG.md`](https://github.com/neosun100/aurora-bg-toolkit/blob/main/CHANGELOG.md)
+- 📦 **Project**: [github.com/aws-samples/sample-aurora-bg-downtime-toolkit](https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit)
+- 📊 **v9 report**: [`docs/REPORTS/2026-05-15-v9-tuned.md`](https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit/blob/main/docs/REPORTS/)
+- 📊 **v10 report**: [`docs/REPORTS/2026-05-17-v10-production.md`](https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit/blob/main/docs/REPORTS/2026-05-17-v10-production.md)
+- 📊 **v11 report**: [`docs/REPORTS/2026-05-17-v11-cdk-parallel.md`](https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit/blob/main/docs/REPORTS/2026-05-17-v11-cdk-parallel.md)
+- 🛠 **Methodology**: [`docs/METHODOLOGY.md`](https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit/blob/main/docs/METHODOLOGY.md)
+- 🐛 **Root cause of customer's 30-60 s downtime**: [`docs/ROOT-CAUSE-ANALYSIS.md`](https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit/blob/main/docs/ROOT-CAUSE-ANALYSIS.md)
+- 📜 **CHANGELOG with full audit trail**: [`CHANGELOG.md`](https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit/blob/main/CHANGELOG.md)
 
 ---
 

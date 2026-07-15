@@ -139,7 +139,7 @@ def render(d: dict) -> str:
     out.append("## How to reproduce (full IaC)")
     out.append("")
     out.append("```bash")
-    out.append("git clone https://github.com/neosun100/aurora-bg-toolkit.git")
+    out.append("git clone https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit.git")
     out.append("cd aurora-bg-toolkit")
     out.append("# one-time CDK bootstrap (per AWS account/region):")
     out.append("cd infra/cdk && uv venv .venv && uv pip install -r requirements.txt && cdk bootstrap && cd ../..")

@@ -14,7 +14,7 @@
         A reproducible, configuration-driven test harness for measuring Aurora MySQL
         Blue/Green switchover, Failover, and Reboot downtime.
     </description>
-    <url>https://github.com/neosun100/aurora-bg-toolkit</url>
+    <url>https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit</url>
 
     <licenses>
         <license>

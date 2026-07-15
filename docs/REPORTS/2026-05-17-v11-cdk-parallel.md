@@ -127,8 +127,8 @@ v11 numbers (production-load, 5-cluster parallel, CDK):
 ## How to reproduce (full IaC)
 
 ```bash
-git clone https://github.com/neosun100/aurora-bg-toolkit.git
-cd aurora-bg-toolkit
+git clone https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit.git
+cd sample-aurora-bg-downtime-toolkit
 # one-time CDK bootstrap (per AWS account/region):
 cd infra/cdk && uv venv .venv && uv pip install -r requirements.txt && cdk bootstrap && cd ../..
 # end-to-end run (~3.5h wall, ~$8 AWS):

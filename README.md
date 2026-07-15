@@ -4,7 +4,7 @@
 
 **Production-grade reproducible test harness for Aurora MySQL Blue/Green switchover, Failover, and Reboot downtime — full IaC, 5-cluster parallel, ±10ms precision (v17, 100Hz STATS), ~$5 per run.**
 
-[![CI](https://github.com/neosun100/aurora-bg-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/neosun100/aurora-bg-toolkit/actions/workflows/ci.yml)
+[![CI](https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Java 17](https://img.shields.io/badge/Java-17-orange.svg?logo=openjdk&logoColor=white)](https://openjdk.org/projects/jdk/17/)
 [![CDK 2.x](https://img.shields.io/badge/AWS%20CDK-2.x-FF9900.svg?logo=amazonaws&logoColor=white)](https://aws.amazon.com/cdk/)
@@ -128,8 +128,8 @@ hikari:
 ### One-command end-to-end
 
 ```bash
-git clone https://github.com/neosun100/aurora-bg-toolkit.git
-cd aurora-bg-toolkit
+git clone https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit.git
+cd sample-aurora-bg-downtime-toolkit
 
 # One-time CDK setup (per AWS account/region)
 cd infra/cdk
@@ -476,5 +476,5 @@ If you still see >25s downtime after applying v11, file an issue with `e2e-resul
 ---
 
 <div align="center">
-  <sub><b>Aurora BG Toolkit</b> · 370+ measurements · v11 production-optimal · v16 matrix-validated · v17 reboot deep-dive · ~2h per run · ~$5 per run · <a href="https://github.com/neosun100/aurora-bg-toolkit">github.com/neosun100/aurora-bg-toolkit</a></sub>
+  <sub><b>Aurora BG Toolkit</b> · 370+ measurements · v11 production-optimal · v16 matrix-validated · v17 reboot deep-dive · ~2h per run · ~$5 per run · <a href="https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit">github.com/aws-samples/sample-aurora-bg-downtime-toolkit</a></sub>
 </div>

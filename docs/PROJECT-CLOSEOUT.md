@@ -169,7 +169,7 @@ T3 BG max = 5.43s (v17) + v10 历史最大 21s
 
 ```bash
 # 1. clone + bootstrap CDK（一次性，5 分钟）
-git clone https://github.com/neosun100/aurora-bg-toolkit.git
+git clone https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit.git
 cd aurora-bg-toolkit/infra/cdk && uv venv .venv && uv pip install -r requirements.txt && cdk bootstrap
 
 # 2. 启动 v17 矩阵（无人值守 24h，自动跑完 7 个 run）
@@ -220,8 +220,8 @@ open http://localhost:8765/dashboard/index.html#v17
 
 #### 双仓 push 已完成
 
-- **GitHub**: https://github.com/neosun100/aurora-bg-toolkit
-- **GitLab**: https://github.com/neosun100/aurora-bg-toolkit
+- **GitHub**: https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit
+- **GitLab**: https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit
 
 两个仓库 HEAD 同步在 `c1f324f`。
 
@@ -378,5 +378,5 @@ Application_Layer_Timeouts:
 
 *Project closeout date: 2026-05-25 13:00 UTC+8*
 *Final commit: `c1f324f docs: update optimization-journey diagram with v17 node`*
-*GitHub: https://github.com/neosun100/aurora-bg-toolkit*
-*GitLab: https://github.com/neosun100/aurora-bg-toolkit*
+*GitHub: https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit*
+*GitLab: https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit*
