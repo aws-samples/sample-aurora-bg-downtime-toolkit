@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 524" font-family="-apple-system,'SF Pro Display',system-ui,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-label="Aurora BG Toolkit single test run lifecycle">
+  <title>Aurora BG Toolkit — Single Test Run Lifecycle</title>
+  <defs>
+    <clipPath id="barClip"><rect x="70" y="130" width="1060" height="76" rx="12"/></clipPath>
+    <marker id="tick" markerWidth="6" markerHeight="6"></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="1200" height="524" fill="#f8fafc"/>
+
+  <!-- Title -->
+  <text x="48" y="46" font-size="26" font-weight="700" fill="#0f172a">Aurora BG Toolkit — Single Test Run Lifecycle</text>
+  <text x="48" y="70" font-size="13.5" fill="#64748b">One end-to-end run · 3 scenarios × production topology (r7g.8xlarge writer + r7g.2xlarge reader, 4000 TPS) · ~2 h wall-clock · ~$5 AWS · 30 measurements</text>
+
+  <!-- ===== group brackets above the bar ===== -->
+  <g stroke="#cbd5e1" stroke-width="1.5" fill="none">
+    <path d="M70 126 L70 120 L265 120 L265 126"/>
+    <path d="M265 126 L265 120 L935 120 L935 126"/>
+    <path d="M935 126 L935 120 L1130 120 L1130 126"/>
+  </g>
+  <g font-size="11" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.06em">
+    <text x="167.5" y="112">SETUP · ~15 MIN</text>
+    <text x="600" y="112">MEASURE · 3 SCENARIOS · ~90 MIN</text>
+    <text x="1032.5" y="112">WRAP-UP · ~15 MIN</text>
+  </g>
+
+  <!-- ===== the gantt bar (proportional-ish widths) ===== -->
+  <g clip-path="url(#barClip)">
+    <!-- 1 Pre-flight -->
+    <rect x="70"  y="130" width="35"  height="76" fill="#64748b"/>
+    <!-- 2 CDK Deploy -->
+    <rect x="105" y="130" width="130" height="76" fill="#8b5cf6"/>
+    <!-- 3 Provision -->
+    <rect x="235" y="130" width="30"  height="76" fill="#475569"/>
+    <!-- 4 BG Rounds — split 75% control-plane / 25% measurement -->
+    <rect x="265" y="130" width="386" height="76" fill="#2563eb"/>
+    <rect x="651" y="130" width="129" height="76" fill="#93c5fd"/>
+    <!-- 5 Failover -->
+    <rect x="780" y="130" width="90"  height="76" fill="#d97706"/>
+    <!-- 6 Reboot -->
+    <rect x="870" y="130" width="65"  height="76" fill="#059669"/>
+    <!-- 7 Analyze -->
+    <rect x="935" y="130" width="35"  height="76" fill="#64748b"/>
+    <!-- 8 Report -->
+    <rect x="970" y="130" width="30"  height="76" fill="#94a3b8"/>
+    <!-- 9 CDK Destroy -->
+    <rect x="1000" y="130" width="130" height="76" fill="#dc2626"/>
+
+    <!-- segment dividers -->
+    <g stroke="#f8fafc" stroke-width="2">
+      <line x1="105" y1="130" x2="105" y2="206"/>
+      <line x1="235" y1="130" x2="235" y2="206"/>
+      <line x1="265" y1="130" x2="265" y2="206"/>
+      <line x1="651" y1="130" x2="651" y2="206" stroke="#dbeafe" stroke-dasharray="4 3"/>
+      <line x1="780" y1="130" x2="780" y2="206"/>
+      <line x1="870" y1="130" x2="870" y2="206"/>
+      <line x1="935" y1="130" x2="935" y2="206"/>
+      <line x1="970" y1="130" x2="970" y2="206"/>
+      <line x1="1000" y1="130" x2="1000" y2="206"/>
+    </g>
+  </g>
+
+  <!-- bar labels -->
+  <g text-anchor="middle">
+    <!-- narrow, number-only -->
+    <text x="87.5"  y="172" font-size="13" font-weight="700" fill="#fff">①</text>
+    <text x="250"   y="172" font-size="13" font-weight="700" fill="#fff">③</text>
+    <text x="952.5" y="172" font-size="13" font-weight="700" fill="#fff">⑦</text>
+    <text x="985"   y="172" font-size="13" font-weight="700" fill="#0f172a">⑧</text>
+
+    <!-- 2 CDK Deploy -->
+    <text x="170" y="165" font-size="12" font-weight="700" fill="#fff">② CDK Deploy</text>
+    <text x="170" y="184" font-size="12" font-weight="700" fill="#ede9fe" font-family="'SF Mono',ui-monospace,monospace">14 min</text>
+
+    <!-- 4 BG Rounds header + split labels -->
+    <text x="458" y="152" font-size="14" font-weight="700" fill="#fff">④ BG Rounds · 70 min · 54% of the run</text>
+    <text x="458" y="184" font-size="11.5" font-weight="700" fill="#dbeafe">RDS control-plane ≈ 75%</text>
+    <text x="715.5" y="152" font-size="11.5" font-weight="700" fill="#1e3a8a">measure</text>
+    <text x="715.5" y="184" font-size="11.5" font-weight="700" fill="#1e3a8a">≈ 25%</text>
+
+    <!-- 5 Failover -->
+    <text x="825" y="165" font-size="12" font-weight="700" fill="#fff">⑤ Failover</text>
+    <text x="825" y="184" font-size="12" font-weight="700" fill="#fed7aa" font-family="'SF Mono',ui-monospace,monospace">12 min</text>
+
+    <!-- 6 Reboot -->
+    <text x="902.5" y="165" font-size="12" font-weight="700" fill="#fff">⑥ Reboot</text>
+    <text x="902.5" y="184" font-size="12" font-weight="700" fill="#bbf7d0" font-family="'SF Mono',ui-monospace,monospace">8 min</text>
+
+    <!-- 9 CDK Destroy -->
+    <text x="1065" y="165" font-size="12" font-weight="700" fill="#fff">⑨ CDK Destroy</text>
+    <text x="1065" y="184" font-size="12" font-weight="700" fill="#fecaca" font-family="'SF Mono',ui-monospace,monospace">14 min</text>
+  </g>
+
+  <!-- ===== phase detail legend — three columns ===== -->
+  <!-- SETUP -->
+  <rect x="48" y="240" width="360" height="176" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="66" y="266" font-size="13" font-weight="700" fill="#0f172a">Setup <tspan fill="#94a3b8" font-weight="600">· ~15 min</tspan></text>
+  <g>
+    <circle cx="72" cy="294" r="6" fill="#64748b"/>
+    <text x="86" y="298" font-size="12.5" font-weight="700" fill="#0f172a">① Pre-flight <tspan fill="#64748b" font-weight="600" font-family="'SF Mono',ui-monospace,monospace">~1 min</tspan></text>
+    <text x="86" y="314" font-size="11" fill="#64748b">deps + Maven build + CDK bootstrap</text>
+
+    <circle cx="72" cy="336" r="6" fill="#8b5cf6"/>
+    <text x="86" y="340" font-size="12.5" font-weight="700" fill="#0f172a">② CDK Deploy <tspan fill="#64748b" font-weight="600" font-family="'SF Mono',ui-monospace,monospace">14 min</tspan></text>
+    <text x="86" y="356" font-size="11" fill="#64748b">VPC + Aurora cluster + EC2 load driver</text>
+
+    <circle cx="72" cy="378" r="6" fill="#475569"/>
+    <text x="86" y="382" font-size="12.5" font-weight="700" fill="#0f172a">③ Provision <tspan fill="#64748b" font-weight="600" font-family="'SF Mono',ui-monospace,monospace">~30 sec</tspan></text>
+    <text x="86" y="398" font-size="11" fill="#64748b">collect outputs · SSH · upload JAR</text>
+  </g>
+
+  <!-- MEASURE -->
+  <rect x="420" y="240" width="360" height="176" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="438" y="266" font-size="13" font-weight="700" fill="#0f172a">Measure <tspan fill="#94a3b8" font-weight="600">· ~90 min · 3 scenarios</tspan></text>
+  <g>
+    <circle cx="444" cy="294" r="6" fill="#2563eb"/>
+    <text x="458" y="298" font-size="12.5" font-weight="700" fill="#0f172a">④ BG Rounds <tspan fill="#64748b" font-weight="600" font-family="'SF Mono',ui-monospace,monospace">70 min</tspan></text>
+    <text x="458" y="314" font-size="11" fill="#64748b">create BG → switchover → safe-delete wait · P50 3.7 s</text>
+
+    <circle cx="444" cy="336" r="6" fill="#d97706"/>
+    <text x="458" y="340" font-size="12.5" font-weight="700" fill="#0f172a">⑤ Failover <tspan fill="#64748b" font-weight="600" font-family="'SF Mono',ui-monospace,monospace">12 min</tspan></text>
+    <text x="458" y="356" font-size="11" fill="#64748b">demote writer · capture write gap · P50 11.6 s</text>
+
+    <circle cx="444" cy="378" r="6" fill="#059669"/>
+    <text x="458" y="382" font-size="12.5" font-weight="700" fill="#0f172a">⑥ Reboot <tspan fill="#64748b" font-weight="600" font-family="'SF Mono',ui-monospace,monospace">8 min</tspan></text>
+    <text x="458" y="398" font-size="11" fill="#64748b">reboot writer · reader auto-promoted · P50 20 ms</text>
+  </g>
+
+  <!-- WRAP-UP -->
+  <rect x="792" y="240" width="360" height="176" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="810" y="266" font-size="13" font-weight="700" fill="#0f172a">Wrap-up <tspan fill="#94a3b8" font-weight="600">· ~15 min</tspan></text>
+  <g>
+    <circle cx="816" cy="294" r="6" fill="#64748b"/>
+    <text x="830" y="298" font-size="12.5" font-weight="700" fill="#0f172a">⑦ Analyze <tspan fill="#64748b" font-weight="600" font-family="'SF Mono',ui-monospace,monospace">~1 min</tspan></text>
+    <text x="830" y="314" font-size="11" fill="#64748b">parse logs · aggregate P50 / P95 / max</text>
+
+    <circle cx="816" cy="336" r="6" fill="#94a3b8"/>
+    <text x="830" y="340" font-size="12.5" font-weight="700" fill="#0f172a">⑧ Report <tspan fill="#64748b" font-weight="600" font-family="'SF Mono',ui-monospace,monospace">~1 sec</tspan></text>
+    <text x="830" y="356" font-size="11" fill="#64748b">generate Markdown + dashboard JSON</text>
+
+    <circle cx="816" cy="378" r="6" fill="#dc2626"/>
+    <text x="830" y="382" font-size="12.5" font-weight="700" fill="#0f172a">⑨ CDK Destroy <tspan fill="#64748b" font-weight="600" font-family="'SF Mono',ui-monospace,monospace">14 min</tspan></text>
+    <text x="830" y="398" font-size="11" fill="#64748b">delete BG (safe-retry) · tear down all stacks</text>
+  </g>
+
+  <!-- ===== bottom band: insight callout + summary ===== -->
+  <rect x="48" y="436" width="720" height="72" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="66" y="462" font-size="13.5" font-weight="700" fill="#1e3a8a">The run is I/O-bound on AWS, not compute-bound.</text>
+  <text x="66" y="482" font-size="11.5" fill="#334155">Of phase ④'s 70 min, ~75% is RDS control-plane (Blue/Green provisioning + safe-delete waits);</text>
+  <text x="66" y="498" font-size="11.5" fill="#334155">only ~25% is actual switchover measurement. Deploy + destroy add another ~28 min of control-plane time.</text>
+
+  <rect x="792" y="436" width="360" height="72" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="812" y="462" font-size="12" fill="#64748b">Total wall-clock</text>
+  <text x="812" y="490" font-size="26" font-weight="700" fill="#0f172a" font-family="'SF Mono',ui-monospace,monospace">~2 h 10 m</text>
+  <line x1="985" y1="448" x2="985" y2="496" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1002" y="462" font-size="12" fill="#64748b">AWS cost</text>
+  <text x="1002" y="490" font-size="26" font-weight="700" fill="#059669" font-family="'SF Mono',ui-monospace,monospace">~$5</text>
+  <text x="1002" y="504" font-size="10" fill="#94a3b8">zero residual · CDK cleans 100%</text>
+</svg>

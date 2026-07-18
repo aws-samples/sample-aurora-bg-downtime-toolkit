@@ -113,7 +113,7 @@ done
 
 # 5) Bark notify the user
 if [ -n "${BARK_PASSWORD:-}" ] && [ -n "${BARK_KEY_MAC:-}" ]; then
-    curl -s -X POST "https://${BARK_SERVER:-bark.aws.xin}/push" \
+    curl -s -X POST "https://${BARK_SERVER:-your-bark-server.example.com}/push" \
         -u "${BARK_USERNAME:-bark}:${BARK_PASSWORD}" \
         -H "Content-Type: application/json" \
         -H "User-Agent: v17-rescue/1.0" \

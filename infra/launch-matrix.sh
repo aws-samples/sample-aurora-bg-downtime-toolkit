@@ -47,7 +47,7 @@ if [[ -z "${BARK_PASSWORD:-}" ]] || [[ -z "${BARK_KEY_MAC:-}" ]]; then
     echo "  to your M5 Max. Set up bark-push first (see ~/Code/NewMac/.claude/skills/bark-push/SKILL.md)"
     exit 1
 fi
-BARK_SERVER="${BARK_SERVER:-bark.aws.xin}"
+BARK_SERVER="${BARK_SERVER:-your-bark-server.example.com}"
 BARK_USERNAME="${BARK_USERNAME:-bark}"
 echo "✓ Bark credentials loaded (target: M5 Max key=${BARK_KEY_MAC:0:6}...)"
 

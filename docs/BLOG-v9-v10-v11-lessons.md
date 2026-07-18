@@ -13,7 +13,7 @@
 > All code, data, and reports are open source: [github.com/aws-samples/sample-aurora-bg-downtime-toolkit](https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit)
 
 <p align="center">
-  <img src="https://img.aws.xin/uPic/optimization-journey.png" alt="v9 → v12 optimization journey: 162 measurements across 4 versions, v11 emerged as production-optimal" width="100%"/>
+  <img src="../svg/optimization-journey-v2.svg" alt="v9 → v12 optimization journey: 162 measurements across 4 versions, v11 emerged as production-optimal" width="100%"/>
 </p>
 
 ---
@@ -410,7 +410,7 @@ do an experiment. Build the experiment as a tool.**
 ## References & links
 
 - 📦 **Project**: [github.com/aws-samples/sample-aurora-bg-downtime-toolkit](https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit)
-- 📊 **v9 report**: [`docs/REPORTS/2026-05-15-v9-tuned.md`](https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit/blob/main/docs/REPORTS/)
+- 📊 **v9 report**: [`docs/REPORTS/2026-05-16-v9-final-report.md`](https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit/blob/main/docs/REPORTS/2026-05-16-v9-final-report.md)
 - 📊 **v10 report**: [`docs/REPORTS/2026-05-17-v10-production.md`](https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit/blob/main/docs/REPORTS/2026-05-17-v10-production.md)
 - 📊 **v11 report**: [`docs/REPORTS/2026-05-17-v11-cdk-parallel.md`](https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit/blob/main/docs/REPORTS/2026-05-17-v11-cdk-parallel.md)
 - 🛠 **Methodology**: [`docs/METHODOLOGY.md`](https://github.com/aws-samples/sample-aurora-bg-downtime-toolkit/blob/main/docs/METHODOLOGY.md)

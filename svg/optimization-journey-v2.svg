@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-label="Aurora Downtime Optimization Journey v9 to v17">
+<title>Aurora Downtime Optimization Journey · v9 → v17</title>
+<defs>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0 H0 V32" fill="none" stroke="#EDF1F7" stroke-width="1"/></pattern>
+</defs>
+<rect width="1280" height="520" fill="#FBFCFE"/><rect width="1280" height="520" fill="url(#grid)"/>
+
+<!-- Title -->
+<text x="60" y="40" font-size="22" font-weight="800" fill="#16202E">Aurora Downtime Optimization Journey · v9 → v17</text>
+<text x="60" y="62" font-size="12.5" fill="#5A6B7B">How the JDBC + HikariCP config evolved to production-optimal — the v11 config was frozen and re-validated all the way through v17</text>
+
+<!-- 377 badge -->
+<rect x="996" y="20" width="224" height="50" rx="12" fill="#111827"/>
+<text x="1108" y="45" text-anchor="middle" font-size="18" font-weight="800" fill="#fff"><tspan fill="#34D399">377</tspan> measurements</text>
+<text x="1108" y="62" text-anchor="middle" font-size="11" fill="#94A3B8">across 7 versions · v9 → v17</text>
+
+<!-- Spine -->
+<line x1="150" y1="280" x2="1132" y2="280" stroke="#CBD5E1" stroke-width="2.5"/>
+<g stroke="#94A3B8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M243,275 L250,280 L243,285"/>
+<path d="M440,275 L447,280 L440,285"/>
+<path d="M636,275 L643,280 L636,285"/>
+<path d="M833,275 L840,280 L833,285"/>
+<path d="M1029,275 L1036,280 L1029,285"/>
+</g>
+
+<!-- ===== v9 (above, slate) ===== -->
+<line x1="150" y1="228" x2="150" y2="271" stroke="#475569" stroke-width="2"/>
+<circle cx="150" cy="280" r="9" fill="#475569" stroke="#fff" stroke-width="2.5"/>
+<rect x="62" y="100" width="176" height="128" rx="12" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<rect x="74" y="112" width="48" height="24" rx="6" fill="#475569"/>
+<text x="98" y="129" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">v9</text>
+<text x="76" y="164" font-size="13.5" font-weight="700" fill="#16202E">DNS TTL = 5</text>
+<text x="76" y="184" font-size="12" fill="#334155">the killer feature</text>
+<text x="76" y="210" font-size="10.5" fill="#64748B">120 measurements · 50× reboot win</text>
+
+<!-- ===== v10 (below, amber) ===== -->
+<line x1="345" y1="289" x2="345" y2="332" stroke="#D97706" stroke-width="2"/>
+<circle cx="345" cy="280" r="9" fill="#D97706" stroke="#fff" stroke-width="2.5"/>
+<rect x="257" y="332" width="176" height="128" rx="12" fill="#fff" stroke="#D97706" stroke-width="1.5"/>
+<rect x="269" y="344" width="52" height="24" rx="6" fill="#D97706"/>
+<text x="295" y="361" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">v10</text>
+<text x="271" y="396" font-size="13.5" font-weight="700" fill="#16202E">Production load</text>
+<text x="271" y="416" font-size="12" fill="#B45309" font-weight="600">21s Blue/Green tail</text>
+<text x="271" y="442" font-size="10.5" fill="#64748B">reproduced the customer pain</text>
+
+<!-- ===== v11 (above, green WINNER) ===== -->
+<rect x="448" y="94" width="188" height="142" rx="16" fill="#16A34A" opacity="0.09"/>
+<line x1="542" y1="228" x2="542" y2="271" stroke="#16A34A" stroke-width="2.5"/>
+<circle cx="542" cy="280" r="10" fill="#16A34A" stroke="#fff" stroke-width="2.5"/>
+<rect x="454" y="100" width="176" height="128" rx="12" fill="#fff" stroke="#16A34A" stroke-width="2.5"/>
+<rect x="466" y="112" width="52" height="24" rx="6" fill="#16A34A"/>
+<text x="492" y="129" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">v11</text>
+<rect x="524" y="112" width="96" height="24" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="1"/>
+<text x="572" y="129" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803D">WINNER 🏆</text>
+<text x="466" y="164" font-size="13.5" font-weight="700" fill="#16202E">5-cluster parallel</text>
+<text x="466" y="184" font-size="12.5" font-weight="800" fill="#15803D">PRODUCTION-OPTIMAL</text>
+<text x="466" y="210" font-size="10.5" fill="#64748B">no outliers · config frozen here</text>
+
+<!-- ===== v12 (below, red REJECTED) ===== -->
+<line x1="738" y1="289" x2="738" y2="332" stroke="#DC2626" stroke-width="2"/>
+<circle cx="738" cy="280" r="9" fill="#DC2626" stroke="#fff" stroke-width="2.5"/>
+<rect x="650" y="332" width="176" height="128" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="662" y="344" width="52" height="24" rx="6" fill="#DC2626"/>
+<text x="688" y="361" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">v12</text>
+<rect x="720" y="344" width="96" height="24" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/>
+<text x="768" y="361" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">REJECTED ✕</text>
+<text x="664" y="396" font-size="13.5" font-weight="700" fill="#7F1D1D" text-decoration="line-through">Aggressive timeouts</text>
+<text x="664" y="416" font-size="12.5" font-weight="800" fill="#B91C1C">rolled back to v11</text>
+<text x="664" y="442" font-size="10.5" fill="#9B5757">retry storms · FO + RB regress</text>
+
+<!-- ===== v16 (above, purple) ===== -->
+<line x1="935" y1="228" x2="935" y2="271" stroke="#8C4FFF" stroke-width="2"/>
+<circle cx="935" cy="280" r="9" fill="#8C4FFF" stroke="#fff" stroke-width="2.5"/>
+<rect x="847" y="100" width="176" height="128" rx="12" fill="#fff" stroke="#8C4FFF" stroke-width="1.5"/>
+<rect x="859" y="112" width="52" height="24" rx="6" fill="#8C4FFF"/>
+<text x="885" y="129" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">v16</text>
+<text x="861" y="164" font-size="13.5" font-weight="700" fill="#16202E">instance × TPS matrix</text>
+<text x="861" y="184" font-size="12" fill="#6D28D9" font-weight="600">88 measurements</text>
+<text x="861" y="210" font-size="10.5" fill="#64748B">1X–8X r7g · up to 4000 TPS</text>
+
+<!-- ===== v17 (below, sky FINAL) ===== -->
+<line x1="1132" y1="289" x2="1132" y2="332" stroke="#0EA5E9" stroke-width="2"/>
+<circle cx="1132" cy="280" r="9" fill="#0EA5E9" stroke="#fff" stroke-width="2.5"/>
+<rect x="1044" y="332" width="176" height="128" rx="12" fill="#fff" stroke="#0EA5E9" stroke-width="2"/>
+<rect x="1056" y="344" width="52" height="24" rx="6" fill="#0EA5E9"/>
+<text x="1082" y="361" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">v17</text>
+<rect x="1114" y="344" width="94" height="24" rx="12" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="1"/>
+<text x="1161" y="361" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369A1">FINAL ★</text>
+<text x="1058" y="396" font-size="13.5" font-weight="700" fill="#16202E">reboot 100Hz deep-dive</text>
+<text x="1058" y="416" font-size="12" fill="#0369A1" font-weight="600">corrected the “0ms” myth</text>
+<text x="1058" y="442" font-size="10.5" fill="#64748B">FINAL · reboot 20ms is real</text>
+
+<!-- Footer: frozen config + production scenario results -->
+<rect x="60" y="468" width="1160" height="46" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74" y="487" font-size="11" fill="#334155"><tspan font-weight="800" fill="#15803D">v11 config frozen</tspan> (do not modify): connectTimeout=1000 · socketTimeout=3000 · failureDetectionTime=6000 · HikariCP 50–120 · <tspan font-weight="700" fill="#B45309">-Dnetworkaddress.cache.ttl=5 (MANDATORY)</tspan></text>
+<text x="74" y="505" font-size="11" fill="#5A6B7B">Production target — r7g.8xl writer + r7g.2xl reader @ 4000 TPS (v17 100Hz):  <tspan font-weight="700" fill="#1D4ED8">Blue/Green P50 3.7s</tspan> · <tspan font-weight="700" fill="#D97706">Failover P50 11.6s</tspan> · <tspan font-weight="700" fill="#0369A1">Reboot P50 20ms</tspan> (needs reader replica)</text>
+</svg>

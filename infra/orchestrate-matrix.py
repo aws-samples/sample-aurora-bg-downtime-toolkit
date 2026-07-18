@@ -54,7 +54,7 @@ TOPIC_ARN = os.environ.get("ABT_TOPIC_ARN", "")
 # ── Bark push notification (preferred channel) ──
 # Pushes only to Neo's M5 Max via Bark service. Credentials passed by
 # launch-matrix.sh from ~/.env into the systemd Environment.
-BARK_SERVER = os.environ.get("BARK_SERVER", "bark.aws.xin")
+BARK_SERVER = os.environ.get("BARK_SERVER", "your-bark-server.example.com")
 BARK_USERNAME = os.environ.get("BARK_USERNAME", "bark")
 BARK_PASSWORD = os.environ.get("BARK_PASSWORD", "")
 BARK_KEY_MAC = os.environ.get("BARK_KEY_MAC", "")
@@ -219,7 +219,7 @@ def _publish_bark(subject: str, message: str, level: str = "active") -> bool:
         headers={
             "Content-Type": "application/json; charset=utf-8",
             "Authorization": f"Basic {auth}",
-            # bark.aws.xin filters Python's default urllib User-Agent → 403.
+            # your-bark-server.example.com filters Python's default urllib User-Agent → 403.
             # Sending an explicit UA bypasses that. Discovered 2026-05-21.
             "User-Agent": "abt-v16-matrix/1.0",
         },

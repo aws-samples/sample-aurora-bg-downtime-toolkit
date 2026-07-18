@@ -34,7 +34,7 @@ trap 'rm -rf $TMP' EXIT
 bark_critical() {
     local title="$1"; local body="$2"
     [ -z "${BARK_PASSWORD:-}" ] && { echo "[no Bark]"; echo "$title: $body"; return; }
-    curl -s -X POST "https://${BARK_SERVER:-bark.aws.xin}/push" \
+    curl -s -X POST "https://${BARK_SERVER:-your-bark-server.example.com}/push" \
         -u "${BARK_USERNAME:-bark}:${BARK_PASSWORD}" \
         -H "Content-Type: application/json" \
         -H "User-Agent: abt-v17-watchdog/1.0" \
