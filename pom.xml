@@ -39,7 +39,7 @@
           repository before building.
           Default = 4.0.0 (the engagement's terminal version). Switch via profile.
         -->
-        <wrapper.version>4.0.0</wrapper.version>
+        <wrapper.version>4.0.1</wrapper.version>
         <mysql.connector.version>8.2.0</mysql.connector.version>
         <hikaricp.version>4.0.3</hikaricp.version>
         <slf4j.version>2.0.13</slf4j.version>
